@@ -784,14 +784,14 @@ Each financial operation creates **multiple ledger entries** (one per affected a
 
 **Fee Calculation:**
 - `paymentFee = finalAmount × 1%`, but **minimum fee is 5 BDT**
-- `merchantCommission = finalAmount × 2.5%`
+- The Merchant receives `finalAmount` only — **no commission** is paid to the Merchant.
 
 **Ledger Entries Created:**
 
 | Entry # | `account`      | Description              | `debit`                   | `credit`                       | `transaction_type` |
 |---------|----------------|--------------------------|---------------------------|--------------------------------|--------------------|
 | 1       | Customer/Agent | Payment                  | `finalAmount + paymentFee` | 0                             | `'Payment'` |
-| 2       | Merchant       | Payment                  | 0                         | `finalAmount + merchantCommission` | `'Payment'` |
+| 2       | Merchant       | Payment                  | 0                         | `finalAmount`                  | `'Payment'` |
 | 3       | SYSTEM         | Payment Service Charge   | 0                         | `paymentFee`                  | `'Payment'` |
 
 **Response (201):**
@@ -1007,7 +1007,7 @@ All fee and commission rules are stored in the **`Commissions`** MySQL table (DB
 | **Deposit**      | N/A                   | 2.5% to Agent            | N/A     | 10 BDT     | 10,000 BDT (customer balance cap) |
 | **Withdraw**     | 1% (min 5 BDT)        | 2.5% to Agent            | 5 BDT   | 10 BDT     | —          |
 | **Send Money**   | Flat 5 BDT            | N/A                      | 5 BDT   | 10 BDT     | —          |
-| **Payment**      | 1% (min 5 BDT)        | 2.5% to Merchant         | 5 BDT   | 10 BDT     | —          |
+| **Payment**      | 1% (min 5 BDT)        | N/A (Merchant gets the amount only) | 5 BDT   | 10 BDT     | —          |
 | **Stripe Cash-In** | N/A (Stripe charges the card) | N/A           | 10 BDT  | 10 BDT     | 10,000 BDT (wallet cap) |
 | **Admin Deposit** | N/A                  | N/A                      | N/A     | 1 BDT      | Unlimited  |
 
@@ -1015,7 +1015,7 @@ All fee and commission rules are stored in the **`Commissions`** MySQL table (DB
 - All **service fees** are credited to the **SYSTEM** account.
 - **Agent commissions** on Deposit: credited to the Agent's account.
 - **Agent commissions** on Withdraw: included in the credit to the Agent's account.
-- **Merchant commissions** on Payment: included in the credit to the Merchant's account.
+- **Payment**: the Merchant is credited the final (post-discount) amount only; there is no Merchant commission.
 
 ---
 

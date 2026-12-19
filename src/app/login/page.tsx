@@ -50,7 +50,7 @@ function LoginContent() {
   const searchParams = useSearchParams();
   const envParam = searchParams.get('env');
 
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
   const secretKey = process.env.NEXT_PUBLIC_SECRET_KEY || 'ROADTOSDET';
 
   // ── Helper: seconds remaining until JWT expires (for cookie max-age) ──────
